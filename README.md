@@ -81,6 +81,26 @@ Tenho uma ideia: agenda para barbearia
 
 O `dev-fluxo` entra sozinho, faz até 5 perguntas e para no primeiro ponto de aprovação.
 
+## Integrações opcionais
+
+Nada abaixo é obrigatório. Sem elas, cada skill segue um caminho reserva e avisa o que não usou.
+
+| Integração | Para que serve | Sem ela |
+|---|---|---|
+| **Doop** (canvas de design, rodando em Docker) | A `dev-design` desenha o protótipo no canvas, tira print e revisa ali | O protótipo sai em HTML e CSS estáticos, na pasta do projeto |
+| **OpenBot** | Navegador do agente, cofre de senhas, publicação e criação de agentes | Use o navegador e o cofre do seu agente. `criacao-de-agentes-openbot` só serve no OpenBot |
+| **Skills de stack** (`react-stack`, `python-stack` e outras) | Regras finas da linguagem do projeto | A `dev-manutencao` imita o código vizinho e segue `dev-qualidade` |
+| **Skills de design** (`designer-senior`, `identidade-de-marca` e outras) | Método e rubrica extras na `dev-design` | Ficam valendo `references/principios.md` e `references/anti-ia.md` |
+| **Skills de QA e segurança** (`seguranca-stack` e outras) | Checagens próprias da sua stack | Fica valendo a checklist OWASP de `dev-qualidade` |
+
+**Como ligar o Doop:**
+
+1. Suba o Doop em Docker e anote o endereço local dele.
+2. Conecte o Doop ao seu agente como servidor MCP (o jeito padrão de um agente usar uma ferramenta externa). Se você tiver a skill `doop-prototyping`, instale também; ela não faz parte deste repositório.
+3. Peça um protótipo. A `dev-design` confere se o Doop responde. Se estiver fora do ar, ela tenta de novo e, se falhar, entrega em HTML.
+
+No Doop, o renderizador não carrega imagens do seu computador: o agente desenha em HTML, CSS e SVG, ou envia a imagem pelo próprio Doop.
+
 ## Estrutura
 
 ```text
