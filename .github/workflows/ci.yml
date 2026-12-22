@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Privacidade
+        run: sh scripts/check-privacy.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Testes do site
+        working-directory: docs-site
+        run: node --test tests/*.test.js
+      - name: Lint e formato
+        working-directory: docs-site
+        run: npx --yes @biomejs/biome@2.6.11 ci .
+      - name: Código repetido
+        working-directory: docs-site
+        run: npx --yes jscpd@4

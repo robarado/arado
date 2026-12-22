@@ -1,0 +1,170 @@
+/* Tokens: fonte, cores das linhas, espaços e movimento. Direção "cartaz de metrô": papel, tinta
+   e as cores das linhas. O tema escuro e as faixas coloridas só trocam as cores. */
+@font-face {
+  font-family: "Overpass";
+  src: url("../fonts/overpass-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Overpass Mono";
+  src: url("../fonts/overpass-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-sans: "Overpass", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Overpass Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --line-novo: #c41e37; /* 5,1:1 sobre o papel: serve também como texto pequeno */
+  --line-redesign: #1f5fbf;
+  --line-marca: #7a3fa0;
+  --line-manutencao: #e89b00;
+  --line-qa: #0f7a48;
+  --line-deploy: #2b2f36;
+
+  --gate: #ffc400;
+  --gate-ink: #15171c;
+  --ok: #0f7a48;
+  --warn: #9a5b00;
+  --fail: #c21f35;
+  --ok-soft: rgb(15 122 72 / 12%);
+  --warn-soft: rgb(232 155 0 / 18%);
+  --fail-soft: rgb(194 31 53 / 12%);
+
+  --console-bg: #15171c;
+  --console-ink: #e9ecef;
+
+  /* Escala de texto: razão 1,125 a partir do corpo de 17 px. Títulos grandes usam clamp. */
+  --text-xs: 0.75rem;
+  --text-sm: 0.84rem;
+  --text-md: 0.94rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.2rem;
+  --text-xl: 1.345rem;
+  --text-2xl: 1.7rem;
+
+  /* Espaço: base de 4 px (0,25rem), degraus 4-8-12-16-24-32-48-80. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 5rem;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 18px;
+  /* Alvo de toque mínimo: 44 px. */
+  --target: 2.75rem;
+
+  --page: 1240px;
+  --gutter: var(--space-5);
+  --measure: 66ch;
+  --topbar-height: 3.75rem;
+  /* Uma tela abaixo do topo; --topbar-real é a altura medida pelo JS. */
+  --screen: calc(100svh - var(--topbar-real, var(--topbar-height)));
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* Material 3: padrão para trocas de estado; enfática para a entrada de destaque. */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --fast: 160ms;
+  --medium: 280ms;
+  --slow: 520ms;
+}
+
+/* Papel: a página e as cartas claras que ficam dentro das faixas coloridas. */
+:root,
+.tone-light {
+  --bg: #f2efe8;
+  --surface: #fbfaf6;
+  --surface-2: #e7e3d9;
+  --ink: #15171c;
+  --ink-2: #4a4f59;
+  --rule: #d3cec2;
+  /* Borda de controle (botão, campo, opção): 3:1 ou mais sobre bg e surface (WCAG 1.4.11). */
+  --control-edge: #7a7d84;
+  --focus: #1f5fbf;
+  --shadow: 0 1px 0 rgb(21 23 28 / 6%), 0 18px 40px -24px rgb(21 23 28 / 40%);
+  --backdrop: rgb(14 16 20 / 45%);
+}
+
+[data-theme="dark"],
+[data-theme="dark"] .tone-light {
+  --bg: #111317;
+  --surface: #1a1d23;
+  --surface-2: #242830;
+  --ink: #ecebe6;
+  --ink-2: #a9aeb8;
+  --rule: #2e333c;
+  --control-edge: #6f7682;
+  --focus: #8fb8ff;
+  --shadow: 0 1px 0 rgb(0 0 0 / 30%), 0 18px 40px -24px rgb(0 0 0 / 85%);
+  --backdrop: rgb(0 0 0 / 60%);
+}
+
+[data-theme="dark"] {
+  --line-novo: #ff5a6e;
+  --line-redesign: #5b9bff;
+  --line-marca: #b98ae0;
+  --line-manutencao: #ffb938;
+  --line-qa: #3dd68c;
+  --line-deploy: #c9ced6;
+
+  --ok: #3dd68c;
+  --warn: #ffb938;
+  --fail: #ff6b7d;
+  --ok-soft: rgb(61 214 140 / 14%);
+  --warn-soft: rgb(255 185 56 / 14%);
+  --fail-soft: rgb(255 107 125 / 14%);
+
+  --console-bg: #08090c;
+
+  color-scheme: dark;
+}
+
+/* Faixas: seções inteiras numa cor de linha, como as placas do metrô. Valem nos dois temas. */
+.band--ink {
+  --bg: #15171c;
+  --surface: #1f2228;
+  --surface-2: #2a2e36;
+  --ink: #f2efe8;
+  --ink-2: #b9bec8;
+  --rule: #353a44;
+  --control-edge: #7d8491;
+  --focus: #8fb8ff;
+}
+
+[data-theme="dark"] .band--ink {
+  --bg: #1b1e24;
+  --surface: #23272e;
+}
+
+.band--red,
+.band--blue {
+  --ink: #ffffff;
+  --control-edge: #ffffff;
+  --focus: #ffffff;
+  --rule: rgb(255 255 255 / 28%);
+}
+
+.band--red {
+  --bg: #c41e37;
+  --surface: #a8182e;
+  --surface-2: #8f1427;
+  --ink-2: #fde8eb;
+}
+
+.band--blue {
+  --bg: #1f5fbf;
+  --surface: #1a4fa0;
+  --surface-2: #164387;
+  --ink-2: #e3ecfb;
+}

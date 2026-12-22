@@ -1,0 +1,25 @@
+name: arado-docs
+
+services:
+  site:
+    build:
+      context: .
+      target: prod
+    image: arado-docs:${APP_TAG:-dev}
+    ports:
+      - "127.0.0.1:${PORT:-8080}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  # Ferramentas de lint e teste; não sobem com "docker compose up".
+  tools:
+    image: node:22-alpine
+    profiles: ["tools"]
+    working_dir: /app
+    volumes:
+      - .:/app

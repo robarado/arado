@@ -1,0 +1,6 @@
+# Desenvolvimento: carrega sozinho. Edite site/ e recarregue o navegador.
+services:
+  site:
+    volumes:
+      - ./site:/srv:ro
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro

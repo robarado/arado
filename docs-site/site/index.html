@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arado: do pedido à produção</title>
+    <meta
+      name="description"
+      content="Arado: 8 skills abertas para agentes de IA levarem um pedido de software da ideia à produção, com 4 pontos de aprovação. Demonstração animada, mapa interativo e instalação em 3 passos."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="author" content="Roberto Arado (aradob)" />
+    <meta property="og:title" content="Arado: do pedido à produção" />
+    <meta property="og:description" content="Skills abertas para agentes de IA levarem um pedido de software da ideia à produção, com 4 pontos de aprovação." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/fonts/overpass-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/overpass-mono-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/media.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <script src="assets/js/theme.js"></script>
+    <script type="module" src="assets/js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a class="brand" href="#inicio" aria-label="Arado, início">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M4 22 H12 L20 10 H28" />
+            <circle cx="4" cy="22" r="3" />
+            <rect x="24" y="6" width="8" height="8" transform="rotate(45 28 10)" />
+          </svg>
+          <span>Arado</span>
+        </a>
+        <nav class="nav" aria-label="Seções">
+          <a class="nav__link" href="#como">Como funciona</a>
+          <a class="nav__link" href="#teste">Teste</a>
+          <a class="nav__link" href="#skills">Skills</a>
+          <a class="nav__link" href="#regras">Regras</a>
+          <a class="nav__link" href="#seguranca">Segurança</a>
+          <a class="nav__link" href="#por-dentro">Por dentro</a>
+          <a class="nav__link" href="#instalar">Instalar</a>
+        </nav>
+        <button class="reading-toggle" type="button" data-reading-toggle aria-pressed="false">
+          Modo leitura
+        </button>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+          <span class="theme-toggle__icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Tema escuro</span>
+        </button>
+      </div>
+      <div class="progress" data-progress aria-hidden="true"></div>
+    </header>
+
+    <main id="conteudo">
+      <div class="curtain">
+        <section class="hero pin" id="inicio" aria-labelledby="hero-title">
+          <div class="hero__copy">
+            <p class="hero__kicker">8 skills abertas para agentes de IA</p>
+            <h1 id="hero-title">Do pedido à produção.</h1>
+            <p class="hero__lead">
+              Você pede no chat. O agente faz cada etapa e para nas cancelas: ali quem decide é
+              você.
+            </p>
+            <p class="hero__actions">
+              <a class="button" href="#instalar">Instalar</a>
+              <a class="button button--quiet" href="#como">Ver a viagem</a>
+            </p>
+            <details class="more">
+              <summary>Ver completo: o que é e como ler esta página</summary>
+              <div class="more__body">
+                <p>
+                  O Arado é um conjunto de skills para agentes de IA que programam: Claude Code,
+                  Codex, OpenBot ou qualquer agente que leia o formato Agent Skills. Cada skill é
+                  uma pasta com um <code>SKILL.md</code>. Você escreve do seu jeito, o agente
+                  escolhe o caminho mais curto e só para nos pontos em que a decisão é sua. São 8
+                  skills, 6 caminhos, do logo ao deploy, e 4 cancelas, 3 delas com você.
+                </p>
+                <ol class="guide">
+                  <li><span><strong>Como funciona.</strong> A viagem inteira, painel por painel.</span></li>
+                  <li><span><strong>Teste.</strong> Escreva um pedido e veja a linha no mapa.</span></li>
+                  <li><span><strong>Segurança.</strong> Onde ela entra, do plano ao servidor.</span></li>
+                  <li><span><strong>Instalar.</strong> 3 passos e 6 pedidos para conferir.</span></li>
+                </ol>
+              </div>
+            </details>
+          </div>
+          <div
+            class="player"
+            data-mount="player"
+            role="region"
+            aria-label="Demonstração: um pedido passando pelas skills"
+          ></div>
+        </section>
+
+        <section class="section sheet" id="como" aria-labelledby="como-title">
+          <div class="ride">
+            <div class="ride__frame">
+              <header class="section__head">
+                <p class="kicker">Como funciona</p>
+                <h2 id="como-title">Uma viagem, 4 cancelas.</h2>
+                <p class="section__lead">Role a página: os trechos passam de lado. Abra as cancelas.</p>
+                <details class="more">
+                  <summary>Ver completo: Como funciona</summary>
+                  <div class="more__body">
+                    <p>Esta é a linha Novo, a mais longa. Entre as cancelas o fluxo anda sozinho; nelas ele para e espera. Três dependem de você; a de qualidade é automática, mas só abre com prova: cada "ok" cita o comando que rodou. As outras linhas pulam estações, como mostra o mapa da seção Teste.</p>
+                  </div>
+                </details>
+              </header>
+              <div data-mount="journey"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="section" id="teste" aria-labelledby="teste-title">
+        <header class="section__head">
+          <p class="kicker">Teste</p>
+          <h2 id="teste-title">Escreva um pedido.</h2>
+          <p class="section__lead">O mapa mostra a linha que ele pega. Toque numa estação.</p>
+          <details class="more">
+            <summary>Ver completo: Teste</summary>
+            <div class="more__body">
+              <p>O primeiro passo de tudo é o <code>dev-fluxo</code>: ele lê o pedido e escolhe a linha. Este simulador usa palavras-chave para mostrar a lógica; o agente de verdade entende o contexto da conversa.</p>
+              <p>No mapa, cada linha é um tipo de pedido, cada estação é uma skill e os losangos são cancelas: o trem só passa com aprovação. Toque numa estação para abrir a ficha dela.</p>
+            </div>
+          </details>
+        </header>
+        <div class="playground">
+          <div class="simulator" data-mount="simulator"></div>
+          <div class="metro-card">
+            <div class="metro" data-mount="metro"></div>
+            <ul class="legend" aria-label="Legenda do mapa">
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" /></svg>
+                Skill
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <polygon points="12 2 22 12 12 22 2 12" />
+                </svg>
+                Cancela (aprovação)
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="5" y="5" width="14" height="14" rx="3" />
+                </svg>
+                Construção
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section band band--red" id="skills" aria-labelledby="skills-title">
+        <header class="section__head">
+          <p class="kicker">Skills</p>
+          <h2 id="skills-title">8 skills, uma por função.</h2>
+          <p class="section__lead">Passe para o lado. Abra uma carta para ver o que ela faz.</p>
+          <details class="more">
+            <summary>Ver completo: Skills</summary>
+            <div class="more__body">
+              <p>Seis skills formam o caminho do projeto; duas cuidam de criar agentes e equipes e foram feitas para o OpenBot. Cada carta mostra o que a skill entrega e, aberta, o que ela faz, o que não faz e os arquivos.</p>
+            </div>
+          </details>
+        </header>
+        <div data-mount="skills"></div>
+      </section>
+
+      <section class="section" id="regras" aria-labelledby="regras-title">
+        <header class="section__head">
+          <p class="kicker">Regras</p>
+          <h2 id="regras-title">4 regras que valem sempre.</h2>
+          <p class="section__lead">Em todas as linhas, escritas numa fonte só.</p>
+          <details class="more">
+            <summary>Ver completo: Regras</summary>
+            <div class="more__body">
+              <p>Quatro regras atravessam todas as linhas. Estão escritas uma vez, numa fonte só, e as skills apontam para elas. A de mídia primeiro vale para todo design.</p>
+            </div>
+          </details>
+        </header>
+        <div class="rules" data-mount="rules"></div>
+      </section>
+
+      <section class="section band band--ink" id="seguranca" aria-labelledby="seguranca-title">
+        <header class="section__head">
+          <p class="kicker">Segurança</p>
+          <h2 id="seguranca-title">Segurança em 4 pontos.</h2>
+          <p class="section__lead">Não é uma etapa no fim: entra do plano ao servidor.</p>
+          <details class="more">
+            <summary>Ver completo: Segurança</summary>
+            <div class="more__body">
+              <p>A checklist da <code>dev-qualidade</code> segue o OWASP Top 10 em versão prática. Se você tiver uma skill de segurança própria da sua stack, ela vale primeiro; sem ela, esta lista basta:</p>
+              <ul class="ticks">
+                <li>Acesso: toda rota checa login e permissão no servidor, nunca só na tela</li>
+                <li>Entrada: tipo, tamanho e formato validados; consultas parametrizadas</li>
+                <li>Senha com argon2id ou bcrypt, limite de tentativas e cookie HttpOnly, Secure e SameSite</li>
+                <li>Segredos fora do repositório e do navegador; chave vazada é trocada</li>
+                <li>Upload validado, renomeado e fora da pasta pública</li>
+                <li>CORS com lista de origens e proteção contra CSRF</li>
+                <li>Cabeçalhos: HSTS, CSP, X-Content-Type-Options, Referrer-Policy</li>
+                <li>Dependências auditadas e versões travadas</li>
+                <li>Erros sem detalhe técnico para o usuário; logs sem senha, token ou documento</li>
+                <li>Limite de abuso em login, cadastro e recuperação de senha</li>
+                <li>Dados pessoais: o mínimo, com prazo de guarda e exclusão a pedido</li>
+                <li>Pagamento: nunca guardar cartão; webhook validado por assinatura</li>
+                <li>IA: texto de usuários e páginas é não confiável; chave nunca no navegador</li>
+              </ul>
+              <p>Achou uma falha nas próprias skills? Não abra uma issue pública: use o <a href="https://github.com/robarado/arado/security/advisories/new">relato privado de vulnerabilidade do GitHub</a>, na aba Security do repositório.</p>
+            </div>
+          </details>
+        </header>
+        <div class="rules" data-mount="security"></div>
+      </section>
+
+      <section class="section" id="por-dentro" aria-labelledby="por-dentro-title">
+        <header class="section__head">
+          <p class="kicker">Por dentro</p>
+          <h2 id="por-dentro-title">Por dentro.</h2>
+          <p class="section__lead">Um deploy simulado e a equipe que entra quando o trabalho cresce.</p>
+        </header>
+        <div class="sub" id="deploy">
+          <header class="sub__head">
+            <h3>Como um deploy acontece</h3>
+            <p>Escolha um cenário e rode. Nenhum servidor é tocado.</p>
+            <details class="more">
+              <summary>Ver completo: deploy</summary>
+              <div class="more__body">
+                <p>Mesma ordem e mesmas decisões do <code>deploy.sh</code> da skill <code>dev-deploy-vps</code>. É uma simulação: nenhum servidor é tocado e as versões são exemplos.</p>
+              </div>
+            </details>
+          </header>
+          <div class="deploy" data-mount="deploy"></div>
+        </div>
+        <div class="sub" id="equipe">
+          <header class="sub__head">
+            <h3>Quando entra uma equipe</h3>
+            <p>Escolha o tipo de tarefa e veja quem acende.</p>
+            <details class="more">
+              <summary>Ver completo: equipe</summary>
+              <div class="more__body">
+                <p>Para trabalho maior, a skill <code>equipe-engenharia-multiagente</code> monta um time. Quem trabalha depende do tipo de tarefa.</p>
+              </div>
+            </details>
+          </header>
+          <div data-mount="team"></div>
+        </div>
+      </section>
+
+      <section class="section band band--blue" id="instalar" aria-labelledby="instalar-title">
+        <header class="section__head">
+          <p class="kicker">Instalar</p>
+          <h2 id="instalar-title">Instale em 3 passos.</h2>
+          <p class="section__lead">Escolha o seu agente. O comando se ajusta.</p>
+          <details class="more">
+            <summary>Ver completo: Instalar</summary>
+            <div class="more__body">
+              <p>Precisa só do Git e de um agente que leia skills. O Docker não é obrigatório para instalar, mas as skills pedem Docker nos projetos que elas criam. No Windows, rode os comandos no Git Bash.</p>
+              <p>A pasta <code>skills/</code> traz as 8 skills e mais a <code>direcao-visual-web-sem-cara-de-ia</code>, a referência visual que a <code>dev-design</code> consulta. Cada uma funciona sozinha: instale só as que quiser.</p>
+              <pre class="snippet"><code>arado/
+  ├─ skills/
+  │  └─ dev-fluxo/
+  │     ├─ SKILL.md      nome, descrição e passos
+  │     └─ references/   detalhe lido só quando precisa
+  └─ docs-site/          este site</code></pre>
+            </div>
+          </details>
+        </header>
+        <div class="quickstart" data-mount="quickstart"></div>
+      </section>
+
+      <section class="section" id="confira" aria-labelledby="confira-title">
+        <header class="section__head">
+          <p class="kicker">Confira</p>
+          <h2 id="confira-title">Funcionou?</h2>
+          <p class="section__lead">Faça cada pedido ao seu agente e marque o que passou.</p>
+          <details class="more">
+            <summary>Ver completo: Confira</summary>
+            <div class="more__body">
+              <p>São 6 pedidos, um por caminho. A meta é 5 de 6 certos de primeira. Se um falhar, o problema está na skill daquele caminho: ajuste só ela, não crie outra. As marcações ficam salvas só neste navegador.</p>
+            </div>
+          </details>
+        </header>
+        <div class="acceptance" data-mount="acceptance"></div>
+
+        <div class="sub" id="contribuir">
+          <header class="sub__head">
+            <h3>Contribuir</h3>
+            <p>Uma skill por função, curta, com prova de que funciona.</p>
+          </header>
+          <div class="split">
+            <div class="split__block">
+              <h4>Como uma skill é feita</h4>
+              <pre class="snippet"><code>skills/minha-skill/
+├─ SKILL.md
+│    ---
+│    name: minha-skill
+│    description: o que faz e quando usar
+│    ---
+│    passos curtos
+└─ references/     detalhe sob demanda</code></pre>
+            </div>
+            <div class="split__block">
+              <h4>Antes de mandar uma mudança</h4>
+              <ul class="ticks">
+                <li>Uma skill falhou? Ajuste só ela, não crie outra parecida</li>
+                <li>SKILL.md curto; o detalhe vai para references/</li>
+                <li>Código com as boas práticas da linguagem, sem repetição</li>
+                <li>Mostre a prova: o pedido que você fez e o que o agente entregou</li>
+              </ul>
+              <pre class="snippet"><code>cd docs-site
+make test   # testes
+make lint   # lint, formato e cópias
+make up     # abra http://localhost:8080</code></pre>
+            </div>
+            <div class="split__block">
+              <h4>Falha de segurança</h4>
+              <p>Use o <a href="https://github.com/robarado/arado/security/advisories/new">relato privado de vulnerabilidade do GitHub</a>, na aba Security do repositório. Não publique o detalhe numa issue.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="footer__credit">
+        <strong>Arado</strong> é aberto, sob licença MIT. Criado por
+        <a href="https://github.com/robarado" rel="author">Roberto Arado</a>, da marca aradob.
+      </p>
+      <p class="footer__links">
+        <a href="https://github.com/robarado/arado">Código no GitHub</a>
+        <a href="https://github.com/robarado/arado/issues">Sugestões e erros</a>
+        <a href="https://github.com/robarado/arado/security/advisories/new">Relatar falha de segurança</a>
+      </p>
+      <p>
+        Atualizado em <span data-mount="updated-at">22 de dezembro de 2026</span>. O conteúdo
+        sai dos <code>SKILL.md</code> de cada skill, na pasta <code>skills/</code>.
+      </p>
+    </footer>
+
+    <noscript>
+      <p class="noscript">
+        A demonstração, o mapa e os simuladores precisam de JavaScript. O conteúdo completo está
+        nos <code>SKILL.md</code> da pasta <code>skills/</code>.
+      </p>
+    </noscript>
+  </body>
+</html>

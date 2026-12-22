@@ -1,0 +1,526 @@
+/* Base: reset, tipografia, estrutura da página, topo, botões e blocos fixos ao rolar. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  /* clip (não hidden): corta o que passa de lado sem quebrar o position: sticky. */
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--topbar-height) + var(--space-5));
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  transition:
+    background-color var(--slow) var(--ease),
+    color var(--slow) var(--ease);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(3rem, 7vw, 7rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+h2 {
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+h3 {
+  font-size: var(--text-xl);
+}
+
+h4 {
+  font-size: var(--text-base);
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+dl,
+dd {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+:not(pre) > code {
+  padding: 0.05em 0.35em;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  overflow-wrap: anywhere;
+}
+
+pre {
+  margin: 0;
+  overflow-x: auto;
+}
+
+svg {
+  display: block;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+main {
+  counter-reset: section;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Os nomes das paradas no trilho do início ficam só para leitor de tela: a tela mostra os pontos. */
+/* As paradas do mapa ficam só para leitor de tela: na tela, o próprio mapa já mostra a rota. */
+.visually-hidden,
+.metro .stops,
+.player__rail :is(.stop__label, .stop__note) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 50;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--bg);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+/* Topo fixo com menu e barra de progresso de leitura. */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--bg) 96%, transparent);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: calc(var(--page) + 14rem);
+  height: var(--topbar-height);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  gap: var(--space-2);
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand__mark {
+  width: 1.75rem;
+  height: 1.75rem;
+  overflow: visible;
+}
+
+.brand__mark path {
+  fill: none;
+  stroke: var(--line-novo);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.brand__mark circle {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.brand__mark rect {
+  fill: var(--gate);
+  stroke: var(--gate-ink);
+  stroke-width: 2;
+}
+
+.nav {
+  display: flex;
+  flex: 1;
+  gap: var(--space-1);
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+/* Esmaece só o lado do menu que ainda tem link escondido (ver setupNavOverflow). */
+.nav[data-more-start] {
+  mask-image: linear-gradient(to right, transparent, #000 2.5rem);
+}
+
+.nav[data-more-end] {
+  mask-image: linear-gradient(to left, transparent, #000 2.5rem);
+}
+
+.nav[data-more-start][data-more-end] {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 2.5rem,
+    #000 calc(100% - 2.5rem),
+    transparent
+  );
+}
+
+.nav__link {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: var(--target);
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: var(--text-md);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    color var(--fast),
+    background-color var(--fast);
+}
+
+.nav__link:hover,
+.nav__link[aria-current] {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+.reading-toggle,
+.player__toggle {
+  flex: none;
+  min-height: var(--target);
+  padding: 0.35rem 0.95rem 0.25rem;
+  border: 1px solid var(--control-edge);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--fast),
+    color var(--fast);
+}
+
+.reading-toggle[aria-pressed="true"],
+.player__toggle[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* Botões redondos só de ícone: tema e fechar a ficha. */
+.theme-toggle,
+.drawer__close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--target);
+  height: var(--target);
+  border: 1px solid var(--control-edge);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.theme-toggle {
+  background: var(--surface);
+}
+
+.theme-toggle__icon {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: inset -0.35rem -0.2rem 0 0 var(--surface);
+  transition:
+    box-shadow var(--slow) var(--ease),
+    transform var(--slow) var(--ease);
+}
+
+[aria-pressed="true"] > .theme-toggle__icon {
+  box-shadow: inset 0 0 0 0.5rem var(--gate);
+  transform: rotate(180deg);
+}
+
+.progress {
+  --progress: 0;
+  height: 3px;
+  background: var(--line-novo);
+  transform: scaleX(var(--progress));
+  transform-origin: left;
+}
+
+/* Estrutura das seções: o fundo vai de ponta a ponta e o conteúdo fica na largura da página. */
+.hero,
+.section {
+  padding-inline: max(var(--gutter), calc((100% - var(--page)) / 2 + var(--gutter)));
+}
+
+.section {
+  padding-block: var(--space-8);
+  border-top: 1px solid var(--rule);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.band {
+  border-top: 0;
+}
+
+.section__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: var(--space-3) var(--space-8);
+  margin-bottom: var(--space-7);
+}
+
+/* Placa da seção: número da parada e nome, em caixa alta. */
+.kicker,
+.hero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--ink-2);
+  font: 700 var(--text-xs) / 1 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.section__head .kicker::before {
+  content: counter(section, decimal-leading-zero);
+  counter-increment: section;
+  padding: 0.35rem 0.5rem 0.25rem;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--bg);
+}
+
+@media (min-width: 1024px) {
+  .section__head {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+
+  .section__head > .kicker {
+    grid-column: 1 / -1;
+  }
+
+  .section__head > h2 {
+    grid-column: 1;
+    grid-row: span 2;
+  }
+
+  .section__head > :not(.kicker, h2) {
+    grid-column: 2;
+  }
+}
+
+.section__lead {
+  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+  font-weight: 600;
+  max-width: var(--measure);
+}
+
+.footer {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5) var(--space-7);
+  border-top: 1px solid var(--rule);
+  color: var(--ink-2);
+  font-size: var(--text-md);
+}
+
+.footer__credit {
+  color: var(--ink);
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}
+
+.noscript {
+  max-width: var(--page);
+  margin: var(--space-5) auto;
+  padding: var(--space-4) var(--space-5);
+  border: 2px solid var(--gate);
+  border-radius: var(--radius);
+}
+
+/* Botões. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--target);
+  padding: 0.55rem 1.25rem 0.45rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform var(--fast) var(--ease),
+    background-color var(--fast),
+    color var(--fast);
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: default;
+  transform: none;
+}
+
+.button--quiet {
+  background: transparent;
+  color: var(--ink);
+}
+
+.button--small {
+  min-height: var(--target);
+  padding: 0.35rem 1rem 0.25rem;
+  font-size: var(--text-md);
+}
+
+/* Blocos fixos ao rolar: param logo abaixo do topo; se forem mais altos que a tela, param só
+   quando o fim aparece. As alturas reais vêm de setupPins. Com movimento reduzido ou na
+   impressão, tudo fica no fluxo normal. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .pin {
+    position: sticky;
+    top: min(
+      calc(var(--topbar-real, var(--topbar-height)) + var(--pin-offset, 0px)),
+      calc(100svh - var(--pin-height, 0px))
+    );
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar__inner {
+    flex-wrap: wrap;
+    height: auto;
+    padding: var(--space-2) var(--space-4) 0;
+    row-gap: var(--space-1);
+  }
+
+  .nav {
+    order: 1;
+    flex-basis: 100%;
+    padding-bottom: var(--space-2);
+  }
+
+  /* Celular: marca, "Modo leitura" e tema na 1ª linha; menu na 2ª. Topo mais baixo. */
+  .reading-toggle {
+    margin-left: auto;
+  }
+
+  :root {
+    --gutter: var(--space-4);
+  }
+
+  .section {
+    padding-top: var(--space-7);
+  }
+
+  html {
+    scroll-padding-top: 7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* biome-ignore-start lint/complexity/noImportantStyles: o reset de movimento reduzido precisa vencer qualquer animação de componente */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+  /* biome-ignore-end lint/complexity/noImportantStyles: fim do reset */
+}

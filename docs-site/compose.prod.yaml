@@ -1,0 +1,10 @@
+# Produção: imagem pronta, sem bind mount. O proxy da VPS (HTTPS) aponta para 127.0.0.1:8080.
+services:
+  site:
+    image: ${IMAGE:-arado-docs}:${APP_TAG:?defina APP_TAG com a tag da versão}
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
