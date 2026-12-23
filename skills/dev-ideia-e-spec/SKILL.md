@@ -7,6 +7,28 @@ description: Transforma uma ideia ou pedido de cliente em briefing refinado, esc
 
 Da ideia solta a um plano que outro agente executa sem perguntar de novo. Inspirado em OpenSpec (uma pasta por mudança) e no harness longo da Anthropic (lista de itens que começam falhando).
 
+## Etapas desta skill
+
+Segue o método em 7 etapas do `dev-fluxo` (`references/metodo-em-etapas.md` dele). Aqui cada etapa é:
+
+| Etapa | Nesta skill | Porta |
+| --- | --- | --- |
+| 1. Entender | Passo 1, briefing | problema, público e sucesso medível escritos |
+| 2. Estudar | 2 ou 3 produtos parecidos (concorrentes, apps, planilhas que o cliente usa hoje): como resolvem as jornadas, o que fazem mal. Registre em `proposta.md`, seção "Referências" | pelo menos 2 referências com o que aprender de cada |
+| 3. Pensar | Passo 2, MVP, jornadas e riscos | MVP em uma frase e jornadas listadas |
+| 4. Imaginar | 2 ou 3 caminhos de MVP e de arquitetura (ex.: monólito simples × com fila × sem backend), com prós, contras e custo; pré-mortem: "o projeto falhou em 3 meses, por quê?" | escolha com motivo e alternativas descartadas no ADR |
+| 5. Criar | Passos 3 e 4, stack e spec em arquivos | os 5 arquivos existem, sem "TBD" em decisão |
+| 6. Pente fino | Passes abaixo, na ordem | nenhum achado Crítico ou Alto aberto |
+| 7. Pronto | Passo 5, gate G1 | aprovação do usuário |
+
+**Pente fino da spec**, nesta ordem:
+
+1. **Testável:** cada requisito tem cenário DADO / QUANDO / ENTÃO que vira teste.
+2. **Mínimo:** algum item do MVP não tem critério de sucesso ligado? Corte.
+3. **Riscos viram tarefa:** segurança, LGPD, backup e deploy aparecem em `tasks.md`, não como nota.
+4. **Tarefas executáveis:** verticais, pequenas, sem "decidir depois", com T1 em Docker.
+5. **Leitura fria:** um subagente que não participou lê só os arquivos e lista o que não conseguiria fazer sem perguntar. Cada dúvida vira correção na spec ou item em "Perguntas abertas".
+
 ## Passo 1. Briefing (máx. 10 min de conversa)
 
 Pergunte só o que muda a decisão e não dá para inferir. Máximo 5 perguntas numa mensagem, com sugestão de resposta padrão em cada. Cubra:
@@ -47,12 +69,10 @@ Sem "TBD" no que é decisão. Pendência real vai numa lista "Perguntas abertas"
 
 Entregue ao usuário um resumo de 10 linhas: MVP, stack, 3 maiores riscos, nº de tarefas, e o que precisa decidir. Só avance após aprovação. Ajuste pedido: edite os arquivos, não refaça do zero.
 
-## Qualidade da spec (autoverifique)
+## Qualidade da spec (confira no pente fino)
 
-- Cada requisito tem cenário que dá para virar teste.
-- Nenhuma tarefa depende de "decidir depois".
 - Tarefa cabe numa sessão curta (um dia de trabalho humano ou menos).
-- Segurança e deploy aparecem como tarefas, não como nota.
 - A T1 (Docker) existe e `design.md` diz como dev e prod diferem (override).
+- O resumo do G1 mostra o diário de etapas e as alternativas descartadas.
 
 Próximo: `dev-design` (se há interface) e depois construção tarefa a tarefa.

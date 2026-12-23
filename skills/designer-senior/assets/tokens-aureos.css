@@ -1,0 +1,97 @@
+/* ==========================================================================
+   tokens-aureos.css — sistema de proporção baseado em φ (1,618…) e √φ (1,272…)
+   Skill designer-senior · MIT · valores gerados com scripts/proporcao.py
+   --------------------------------------------------------------------------
+   COMO USAR (leia references/proporcao-e-geometria.md antes):
+   - É um PONTO DE PARTIDA, não um tema. Troque a base, a razão ou as fontes
+     conforme a Ficha de Direção e regenere com o script.
+   - A escala de texto usa √φ (dois passos = φ): harmonia áurea sem saltos
+     enormes. A escala "display" usa φ e serve SÓ para 1–2 títulos de impacto.
+   - No celular as razões caem (1,2 / 1,25) e sobem até √φ / φ em 1440 px.
+   - Não use todos os passos. Corpo da página: no máximo 3 tamanhos.
+   ========================================================================== */
+
+:root {
+  --phi: 1.618034;
+  --phi-inv: 0.618034;      /* 1/φ */
+  --phi-inv2: 0.381966;     /* 1/φ² = 1 − 1/φ */
+  --raiz-phi: 1.272020;
+
+  /* --- Escala de texto: 16px×1,2 @360px → 18px×√φ @1440px ------------- */
+  /* python3 scripts/proporcao.py fluido 16 18 1.2 raiz-phi -a 4 -b 1       */
+  --fs-pequeno: clamp(0.8333rem, 0.8163rem + 0.0757vw, 0.8844rem); /* 13,3 → 14,2 px */
+  --fs-corpo:   clamp(1.0000rem, 0.9583rem + 0.1852vw, 1.1250rem); /* 16 → 18 px     */
+  --fs-1:       clamp(1.2000rem, 1.1230rem + 0.3423vw, 1.4310rem); /* 19,2 → 22,9 px */
+  --fs-2:       clamp(1.4400rem, 1.3132rem + 0.5634vw, 1.8203rem); /* 23 → 29,1 px   */
+  --fs-3:       clamp(1.7280rem, 1.5322rem + 0.8703vw, 2.3154rem); /* 27,6 → 37 px   */
+  --fs-4:       clamp(2.0736rem, 1.7830rem + 1.2914vw, 2.9453rem); /* 33,2 → 47,1 px */
+
+  /* --- Escala display (φ puro no desktop) — 1 ou 2 usos por página ------ */
+  /* python3 scripts/proporcao.py fluido 16 18 1.25 phi -a 3 -b 0           */
+  --fs-display-1: clamp(1.5625rem, 1.1016rem + 2.0486vw, 2.9453rem); /* 25 → 47,1 px */
+  --fs-display-2: clamp(1.9531rem, 1.0156rem + 4.1666vw, 4.7656rem); /* 31 → 76,3 px */
+
+  /* --- Entrelinha: o corpo usa ≈ φ só em medida de ~65–75 caracteres ---- */
+  --lh-corpo: 1.6;          /* ≈ φ arredondado; desça para 1,5 em coluna estreita */
+  --lh-corpo-estreito: 1.5; /* colunas < 45ch, cards, legendas                  */
+  --lh-titulo: 1.15;
+  --lh-display: 1.0;
+  --medida: 66ch;           /* 45–75 caracteres; GRT: largura ≈ (f·φ)² px       */
+
+  /* --- Espaço: Fibonacci × 4px (4 8 12 20 32 52 84 136) ------------------- */
+  /* python3 scripts/proporcao.py espaco 4                                   */
+  --esp-1: 0.25rem;  /*   4 */
+  --esp-2: 0.5rem;   /*   8 */
+  --esp-3: 0.75rem;  /*  12 */
+  --esp-4: 1.25rem;  /*  20 */
+  --esp-5: 2rem;     /*  32 */
+  --esp-6: 3.25rem;  /*  52 */
+  --esp-7: 5.25rem;  /*  84 */
+  --esp-8: 8.5rem;   /* 136 */
+  /* Seções: comece em --esp-7 no desktop e --esp-6 no celular; varie de propósito. */
+  --esp-secao: clamp(var(--esp-6), 2.5rem + 4vw, var(--esp-8));
+
+  /* --- Layout -------------------------------------------------------------- */
+  --largura-max: 75rem;            /* 1200 px */
+  --gutter: var(--esp-5);
+  /* 61,8 / 38,2: python3 scripts/proporcao.py colunas 1200 --gutter 32 */
+  --col-aurea: 1.618fr 1fr;
+  --col-aurea-inv: 1fr 1.618fr;
+
+  /* --- Proporções de caixa (aspect-ratio) --------------------------------- */
+  --ar-aureo: 1.618 / 1;      /* paisagem áurea: hero, foto de abertura          */
+  --ar-aureo-vertical: 1 / 1.618;
+  --ar-quinta: 3 / 2;         /* foto 35 mm, cards de produto                    */
+  --ar-a4: 1 / 1.4142;        /* ISO 216, peças "impressas", cardápio, PDF       */
+  --ar-quadrado: 1 / 1;
+  --ar-video: 16 / 9;
+
+  /* --- Raios em proporção (opcional): φ entre níveis ---------------------- */
+  --raio-1: 0.25rem;   /*  4 */
+  --raio-2: 0.375rem;  /*  6 ≈ 4·φ arredondado */
+  --raio-3: 0.625rem;  /* 10 ≈ 6·φ */
+  --raio-4: 1rem;      /* 16 ≈ 10·φ */
+}
+
+/* ---------- Utilitários opcionais ------------------------------------------ */
+.grid-aureo {
+  display: grid;
+  grid-template-columns: var(--col-aurea);
+  gap: var(--gutter);
+}
+.grid-aureo--inv { grid-template-columns: var(--col-aurea-inv); }
+@media (max-width: 48rem) {
+  .grid-aureo, .grid-aureo--inv { grid-template-columns: 1fr; }
+}
+
+.texto-corrido {
+  font-size: var(--fs-corpo);
+  line-height: var(--lh-corpo);
+  max-width: var(--medida);
+}
+
+/* object-position X% Y% faz o ponto X%/Y% da FOTO coincidir com o ponto X%/Y%
+   da CAIXA. Use quando o sujeito já está perto da linha áurea na foto original:
+   ele continua ali em qualquer recorte. Ajuste por foto: é guia, não lei. */
+.foto-foco-aureo { object-fit: cover; object-position: 61.8% 38.2%; }
+.foto-foco-aureo--esq { object-fit: cover; object-position: 38.2% 38.2%; }

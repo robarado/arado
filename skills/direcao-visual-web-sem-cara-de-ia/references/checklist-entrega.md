@@ -59,7 +59,7 @@ Também: sinal nunca depende só de cor; ordem de foco segue a leitura; conteúd
 - Saída em 60–70% da duração da entrada.
 - Stagger de 30–50 ms. Interação em 80–150 ms.
 - `prefers-reduced-motion: reduce` desliga deslocamento e paralaxe; mantenha a mudança de estado perceptível.
-- Nada de animação em cada seção por padrão (ver [sinais de resultado genérico de IA](anti-cara-de-ia.md), §4).
+- Cada seção tem um momento assinatura próprio e nenhum se repete na página (ver [efeito UAU](efeito-uau.md)). A mesma animação em todas as seções é sinal de IA ([anti-cara-de-ia](anti-cara-de-ia.md), §4).
 
 ## 6. Dados e gráficos
 

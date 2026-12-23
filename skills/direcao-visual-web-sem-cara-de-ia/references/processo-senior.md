@@ -20,6 +20,8 @@ Uma melhoria que conflita com alvo aprovado vira proposta separada. Não mude si
 
 ## As 8 etapas
 
+Quando `dev-design` está instalada, a ordem geral é a dela (`references/metodo-em-etapas.md`: Entender → Estudar → Pensar → Imaginar → Criar → Pente fino → Pronto). As 8 etapas abaixo são o detalhe de refinamento usado nas etapas Criar e Pente fino.
+
 1. **Inspecione** a tela ou o fluxo real, ou o nó exato do design aprovado, antes de propor refinamento específico. Registre fonte, estado, viewport e data. Sem imagem ou renderização, faça diagnóstico estrutural e marque a avaliação visual como `UNKNOWN`.
 2. **Separe** observação, problema de quem usa e proposta. Defina a ação principal, a informação que sustenta a decisão e o conteúdo secundário. Descreva entrada, sucesso, erro, cancelamento e retorno do fluxo.
 3. **Respeite a precedência** acima. Não invente funcionalidade a partir de imagem.

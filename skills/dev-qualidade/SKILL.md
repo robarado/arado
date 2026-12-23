@@ -26,6 +26,20 @@ Rode na ordem e registre em `.dev/qualidade.md` (modelo em `references/checklist
 5. **Desempenho básico**: tamanho de imagens, bundle, consultas N+1, tempo de resposta das rotas principais.
 6. **Prontidão para deploy**: `docker compose config -q`, build da imagem de prod, subir, `/health` 200, imagem sem segredo (`docker history`), usuário não-root, scan de imagem (`docker scout`/`trivy`) se existir; variáveis de ambiente documentadas, migrações testadas, health check, logs sem dado pessoal, backup e rollback definidos.
 
+## Etapas desta skill
+
+Esta skill é o pente fino do projeto inteiro, e ela mesma segue o método em 7 etapas do `dev-fluxo` (`references/metodo-em-etapas.md` dele):
+
+| Etapa | Nesta skill | Porta |
+| --- | --- | --- |
+| 1. Entender | O que mudou (`git diff --stat`), qual o risco (dado, dinheiro, acesso, produção) e qual modo usar | modo escolhido com motivo |
+| 2. Estudar | `spec.md`, critérios de aceite, `features.json` e testes que já existem | lista do que precisa de prova |
+| 3. Pensar | Plano de teste por risco: onde dói mais se quebrar recebe mais teste | plano curto em `.dev/qualidade.md` |
+| 4. Imaginar | Pré-mortem: "isto quebrou em produção, como?" e "como alguém abusaria disto?". Liste casos de borda, entradas hostis e estados esquecidos (vazio, erro, lento, sem permissão) | lista de casos que viram teste |
+| 5. Criar | Os passos do modo rápido ou completo acima | cada item rodado, saída lida |
+| 6. Pente fino | Revisão independente (passo 2 do modo completo) e uma última passada: cada "ok" tem comando ou print? Algo ficou "não verificado" sem estar escrito? | nenhum ok sem prova |
+| 7. Pronto | Resultado G3 abaixo | resultado com evidência |
+
 ## Resultado (G3)
 
 - **APROVADO**: tudo com prova, nenhum bloqueio aberto.

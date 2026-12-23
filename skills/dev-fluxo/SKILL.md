@@ -1,6 +1,6 @@
 ---
 name: dev-fluxo
-description: Entrada única do Arado (as skills dev-*), da ideia até a VPS. Classifica o pedido (ideia nova, redesign de site, bug ou feature em projeto existente, revisão/QA, deploy), escolhe o menor caminho, define os pontos de aprovação humana e aponta qual skill dev-* usar em cada etapa. Use no início de qualquer pedido de software, site, sistema, logo ou publicação, ou quando o usuário disser "tenho uma ideia", "redesenhe esse site", "corrige esse bug", "sobe pra VPS".
+description: Entrada única do Devflow (as skills dev-*), da ideia até a VPS. Classifica o pedido (ideia nova, redesign de site, bug ou feature em projeto existente, revisão/QA, deploy), escolhe o menor caminho, define os pontos de aprovação humana e aponta qual skill dev-* usar em cada etapa. Use no início de qualquer pedido de software, site, sistema, logo ou publicação, ou quando o usuário disser "tenho uma ideia", "redesenhe esse site", "corrige esse bug", "sobe pra VPS".
 ---
 
 # dev-fluxo
@@ -30,6 +30,22 @@ Pedido misto (ex.: "redesenhe e já publique"): execute na ordem do caminho, par
 
 Na dúvida, comece pelo menor e promova se aparecerem decisões de arquitetura, banco ou segurança.
 
+## 2a. Método em etapas (vale em toda skill dev-*)
+
+Todo trabalho passa por 7 etapas, na ordem: **Entender → Estudar → Pensar → Imaginar → Criar → Pente fino → Pronto**. Cada etapa tem uma saída e uma porta; sem a saída, a próxima não começa. O tamanho do pedido decide a profundidade, não se a etapa existe. Mapa, regras, pré-mortem e diário de etapas em `references/metodo-em-etapas.md`; cada skill `dev-*` diz o que cada etapa significa nela.
+
+## 2b. Modo autônomo (opcional, pergunte uma vez)
+
+Pergunte quando o trabalho for médio ou grande, ou tiver quadro kanban ou equipe. Pule em pedido pequeno e quando o `AGENTS.md` do projeto já tiver a linha `Modo autônomo:`.
+
+Pergunte com AskUserQuestion, em uma pergunta:
+
+- **Ligar, conferir a cada 30 min (Recomendado)**: a equipe puxa os cards sozinha, decide o técnico e só chama você no que for importante.
+- **Ligar, conferir a cada 15 min**: o mesmo, mais rápido, gasta mais uso.
+- **Desligado**: você acompanha e libera cada passo.
+
+Grave a resposta no `AGENTS.md` do projeto: `Modo autônomo: ligado, 30 min, quadro <id>` ou `Modo autônomo: desligado`. Ligado: siga `references/modo-autonomo.md` (o que decidir sozinho, o que escalar, a rotina vigia). O usuário pode ligar ou desligar a qualquer momento ("liga/desliga o modo autônomo").
+
 ## 3. Gates (só estes pedem o usuário)
 
 | Gate | Quando | Quem aprova |
@@ -38,6 +54,8 @@ Na dúvida, comece pelo menor e promova se aparecerem decisões de arquitetura, 
 | G2 Protótipo | fim de dev-design | usuário |
 | G3 Qualidade | fim de dev-qualidade (testes verdes, revisão, segurança) | automático, com evidência |
 | G4 Produção | antes de qualquer comando em servidor real | usuário, explícito |
+
+Modo autônomo ligado: G1 e G2 de item médio viram revisão depois (avance com sua recomendação e marque o card "Refinar"); produto novo grande e G4 continuam esperando o usuário.
 
 Entre os gates, avance sozinho. Não peça permissão para passos locais e reversíveis. Nunca faça commit, push, deploy ou envio a terceiros sem pedido claro.
 
@@ -67,7 +85,7 @@ Contexto cheio: não compacte. Salve `progress.md`, abra chat novo, leia o arqui
 - App, banco, testes e lint rodam por `docker compose`/`make`. A mesma imagem vai para a VPS.
 - Antes de usar Docker, cheque `docker info`. Daemon parado: tente iniciar o Docker Desktop; se não subir, avise em uma frase e marque "não testado em container".
 - Projeto existente sem Docker: não force; sugira como tarefa separada.
-- **Ferramentas locais em Docker** (ex.: um canvas de design): se uma delas estiver fora, o primeiro suspeito é o Docker Desktop parado.
+- **Doop roda em Docker** (`http://localhost:4480/`): se o Doop estiver fora, o primeiro suspeito é o Docker Desktop parado.
 
 ## 7. Regras de honestidade
 

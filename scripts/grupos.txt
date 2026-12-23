@@ -1,0 +1,4 @@
+nucleo padrao-dos-agentes dev-fluxo dev-ideia-e-spec dev-design dev-manutencao dev-qualidade dev-deploy-vps
+design direcao-visual-web-sem-cara-de-ia designer-senior ux-ui-designer-senior identidade-de-marca doop-prototyping verificacao-responsiva-de-sites-estaticos auditoria-de-qa-web-responsivo
+stack arquitetura-stack typescript-stack react-stack angular-stack tailwind-css-stack python-stack java-stack dotnet-stack banco-de-dados-stack seguranca-stack
+equipe equipe-engenharia-multiagente orquestracao-equipe-engenharia fullstack-team-flow quadro-de-cards-para-equipes-de-agentes organizacao-de-skills-entre-agentes criacao-de-agentes-openbot
