@@ -1,0 +1,4 @@
+interface:
+  display_name: "UX/UI Designer Senior"
+  short_description: "Design de produto e refinamento visual sênior"
+  default_prompt: "Use $ux-ui-designer-senior para refinar esta tela, justificar decisões e definir critérios de aceitação."

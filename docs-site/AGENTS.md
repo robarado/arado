@@ -20,4 +20,4 @@ Página estática (HTML, CSS e JS puros) servida por Caddy em Docker. Documenta 
 ## Regras
 - CSP estrita: nada de script ou style inline. Estilo dinâmico só via `style.setProperty`.
 - Código limpo e sem repetição (`dev-qualidade/references/codigo-limpo.md`). jscpd e Biome reprovam.
-- Nada de commit, push ou deploy sem OK explícito do dono (G4).
+- Nada de commit, push ou deploy sem OK explícito do mantenedor (G4).

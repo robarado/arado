@@ -87,7 +87,8 @@ describe('dados', () => {
 
 // O site vai para um repositório público: nada de nome interno, modelo ou caminho da máquina.
 describe('conteúdo público', () => {
-  const PRIVATE_TERMS = /\bknox\b|\bhaiku\b|\bopus\b|gpt-6|[a-z]:\\users|openbot[\\/]shared/i;
+  // Nomes internos ficam em scripts/privacy-denylist.local.txt (fora do git).
+  const PRIVATE_TERMS = /\bhaiku\b|\bopus\b|gpt-6|[a-z]:\\users|openbot[\\/]shared/i;
   const PUBLIC_FILES = ['../site/index.html', '../site/assets/js/data.js'];
 
   test('páginas e dados não citam nada interno', () => {

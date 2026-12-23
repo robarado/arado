@@ -1,0 +1,83 @@
+/* designer-senior — tokens-base.css
+   PONTO DE PARTIDA, não identidade. Troque TODOS os valores marcados [DECIDIR] a partir da
+   Ficha de Direção. Manter estes valores sem decidir = página genérica. */
+
+:root {
+  /* Cor — papéis semânticos (substitua os hex) */
+  --color-bg: #ffffff;            /* [DECIDIR] fundo da página */
+  --color-surface: #f4f4f2;       /* [DECIDIR] superfície secundária */
+  --color-text: #1c1c1c;          /* [DECIDIR] texto principal — ≥ 4.5:1 sobre bg e surface */
+  --color-text-muted: #4f4f4f;    /* [DECIDIR] texto suave — ≥ 4.5:1 */
+  --color-accent: #0b5cad;        /* [DECIDIR] UM acento deliberado (CTA, links) */
+  --color-accent-contrast: #ffffff; /* texto sobre o acento — ≥ 4.5:1 */
+  --color-border: #8a8a85;        /* bordas de input: 3.47:1 sobre branco (≥ 3:1, WCAG 1.4.11) */
+  --color-focus: #0b5cad;         /* indicador de foco — ≥ 3:1 contra o entorno */
+  --color-danger: #b42318;        /* só se houver uso real */
+  --color-success: #1e7a3c;       /* só se houver uso real */
+
+  /* Tipografia — [DECIDIR] famílias com motivo; confira acentos pt-BR */
+  --font-display: "Fonte Display", Georgia, serif;
+  --font-body: "Fonte Texto", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Escala: corpo com no máximo 3 tamanhos + display do hero */
+  --text-sm: 0.9375rem;   /* 15px — notas, legendas (nunca para parágrafos longos) */
+  --text-body: 1.125rem;  /* 18px — texto */
+  --text-heading: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);   /* títulos de seção */
+  --text-display: clamp(2.75rem, 1.5rem + 6vw, 6rem);     /* só hero/h1 */
+  --leading-body: 1.55;
+  --leading-heading: 1.12;
+  --leading-display: 1;
+  --tracking-display: -0.02em;
+  --measure: 65ch;
+  --weight-regular: 400;
+  --weight-strong: 650;   /* fontes variáveis; senão 600/700 */
+
+  /* Espaço — base 4, passos de 8 */
+  --space-1: 0.25rem;  --space-2: 0.5rem;  --space-3: 0.75rem; --space-4: 1rem;
+  --space-6: 1.5rem;   --space-8: 2rem;    --space-12: 3rem;   --space-16: 4rem;
+  --space-24: 6rem;    --space-32: 8rem;
+  --space-section: clamp(4rem, 2rem + 8vw, 8rem);
+  --container: 75rem;   /* 1200px */
+  --gutter: clamp(1rem, 0.5rem + 2vw, 2rem);
+
+  /* Forma — raio por nível de hierarquia, não um só para tudo */
+  --radius-input: 0.25rem;
+  --radius-card: 0.5rem;
+  --radius-pill: 999px;   /* só controles interativos em pílula */
+  --shadow-1: 0 1px 2px rgb(20 20 20 / 0.08), 0 2px 6px rgb(20 20 20 / 0.06); /* [DECIDIR] tingir com a cor do fundo */
+
+  /* Movimento */
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Alvos */
+  --target-min: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+
+/* Base mínima */
+html { scroll-padding-top: 5rem; } /* altura do header fixo: foco não fica escondido (WCAG 2.4.11) */
+body { margin: 0; background: var(--color-bg); color: var(--color-text);
+  font: var(--weight-regular) var(--text-body)/var(--leading-body) var(--font-body);
+  -webkit-text-size-adjust: 100%; }
+h1, h2, h3 { font-family: var(--font-display); line-height: var(--leading-heading); text-wrap: balance; margin: 0; }
+h1 { font-size: var(--text-display); line-height: var(--leading-display); letter-spacing: var(--tracking-display); }
+h2 { font-size: var(--text-heading); }
+h3 { font-size: var(--text-body); font-weight: var(--weight-strong); } /* hierarquia por peso, não por tamanho novo */
+p, li { max-width: var(--measure); text-wrap: pretty; }
+img, video { max-width: 100%; height: auto; display: block; }
+a { color: var(--color-accent); text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.container { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: var(--space-4); top: var(--space-4); z-index: 100; background: var(--color-bg); padding: var(--space-2) var(--space-4); }
+.btn { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--target-min);
+  padding: var(--space-3) var(--space-6); border-radius: var(--radius-input);
+  background: var(--color-accent); color: var(--color-accent-contrast); font-weight: var(--weight-strong);
+  text-decoration: none; transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-base) var(--ease-out); }
+.btn:active { transform: translateY(1px); }

@@ -9,10 +9,24 @@ Alvo padrão: **Ubuntu 24.04 LTS (ou Debian estável) + Docker Compose + Caddy**
 
 ## Regra de segurança do processo
 
-- O agente **não guarda** senha de root nem chave privada em chat. Credenciais ficam no cofre do OpenBot (`request_vault_item`) ou com o usuário.
+- O agente **não guarda** senha de root nem chave privada em chat. Credenciais ficam num cofre (no OpenBot: `request_vault_item`; fora dele: gerenciador de senhas ou `.env` fora do git) ou com o usuário.
 - Preparar arquivos e runbooks localmente é livre. **Executar no servidor** (SSH, DNS, firewall, deploy) só com OK explícito (G4), comando a comando em ações destrutivas. Mostre o comando e o efeito antes.
 - Nunca faça mudança de SSH/firewall sem manter uma segunda sessão aberta para reverter.
 - Antes de produção: `dev-qualidade` em modo completo com resultado APROVADO.
+
+## Etapas desta skill
+
+Segue o método em 7 etapas do `dev-fluxo` (`references/metodo-em-etapas.md` dele). Servidor real não perdoa improviso: aqui nenhuma etapa é pulada.
+
+| Etapa | Nesta skill | Porta |
+| --- | --- | --- |
+| 1. Entender | Fase 0, entradas | todas as entradas respondidas ou assumidas por escrito |
+| 2. Estudar | Estado atual do servidor **só leitura** (com OK do usuário para conectar): SO, portas, containers, disco, backups. Documentação do provedor | foto do estado atual em `docs/operacao.md` |
+| 3. Pensar | Plano na ordem das fases, com o efeito de cada passo | plano escrito |
+| 4. Imaginar | Pré-mortem de cada passo: o que pode dar errado e o caminho de volta (perder SSH, DNS errado, migração que falha, disco cheio) | cada passo arriscado tem reversão escrita |
+| 5. Criar | Fase 1, arquivos e runbook locais; ensaio em ambiente local com a imagem de produção | `docker compose up` local com `/health` 200 |
+| 6. Pente fino | Releia o runbook como se outra pessoa fosse executar: comandos exatos, ordem, reversões, segredos fora. Confira a checklist de verificação abaixo nos itens que dá para provar antes | runbook sem lacuna |
+| 7. Pronto | G4: o usuário autoriza; execute as fases 2 a 6 comando a comando, verifique e entregue `docs/operacao.md` | checklist com evidência |
 
 ## Fases
 

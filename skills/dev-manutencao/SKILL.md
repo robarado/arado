@@ -33,6 +33,22 @@ Ao final, se faltar, crie ou atualize `AGENTS.md` com os comandos de build/teste
 7. **Registre**: atualize `.dev/map.md` só se mudou algo estrutural. Escreva 3 linhas em `.dev/progress.md`.
 8. **Entregue** com `dev-qualidade` em modo rápido (diff, segredos, authz). Sem commit/push se não pediram.
 
+## Etapas desta skill
+
+Cada pedido segue o método em 7 etapas do `dev-fluxo` (`references/metodo-em-etapas.md` dele), curto em pedido pequeno:
+
+| Etapa | Nos passos acima | Porta |
+| --- | --- | --- |
+| 1. Entender | B1 e o pedido: o que está errado ou o que é novo, e como provar que ficou certo | critério de pronto em 1 linha |
+| 2. Estudar | B2, mais `git log` da área, testes que já existem e se a lógica já existe em outro lugar | arquivos envolvidos listados |
+| 3. Pensar | B3: reproduza e escreva a hipótese de causa raiz antes de mexer | bug reproduzido (ou dito que não) e causa escrita |
+| 4. Imaginar | 2 correções possíveis; escolha a menor e mais segura. Pergunte: "onde mais esse padrão aparece?" e "o que esta mudança pode quebrar?" | escolha com motivo |
+| 5. Criar | B4 e B5: teste que falha, depois a correção | teste passa |
+| 6. Pente fino | Releia o **diff**, não a memória, nos passes abaixo | nenhum achado aberto |
+| 7. Pronto | B6 a B8 e a saída em 4 linhas | prova lida |
+
+**Pente fino do diff**, nesta ordem: (1) corrige a causa, não o sintoma; (2) escopo mínimo, nada fora do pedido; (3) `dev-qualidade/references/codigo-limpo.md`, sem repetição; (4) efeito colateral nos outros usos do que foi tocado; (5) o teste falharia sem a correção (confira revertendo só a correção, se for barato).
+
 ## Regras
 
 - Um assunto por vez. Pedido grande: quebre em tarefas e faça uma.

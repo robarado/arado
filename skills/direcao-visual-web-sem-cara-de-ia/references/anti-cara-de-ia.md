@@ -16,6 +16,9 @@ Lista de calibragem, não de proibição cega. **Onde o brief fixa a direção v
    - monoespaçada para todo rótulo pequeno de dado;
    - `→` colado no fim do texto de link e de botão.
 6. Centralização em excesso, gradiente roxo, raio arredondado uniforme e Inter como fonte-padrão.
+7. Segunda onda (o que a IA faz quando mandam evitar a primeira): pílula com borda escura em todo botão, aba e etiqueta; cartão com faixa de cor no topo ou à esquerda; janela de mentira com três bolinhas; barras cinza no lugar de conteúdo; sombra dura deslocada e colorida; borda tracejada em cartão comum; "Ver completo" com ícone em círculo repetido em toda seção.
+
+Para medir em vez de achar, use a [auditoria de sinais](auditoria-de-sinais.md).
 
 Preset de tema pronto e kit de componentes padrão (shadcn/ui e equivalentes) são camada de conveniência, não ponto de partida de direção visual: eles empurram para a mesma cara. Use como último recurso e só quando o projeto já os adota.
 
@@ -37,21 +40,21 @@ Contorno, borda, numeração, eyebrow, divisor e badge codificam informação. Q
 
 ## 4. Movimento
 
-- Entrada `fade-and-slide-up` em cada seção mais transição de hover em cada card é o default genérico e lê como IA.
-- Movimento não disparado pelo usuário: pouco, e com motivo. Um momento orquestrado vale mais que efeito espalhado.
+- Entrada `fade-and-slide-up` igual em cada seção mais transição de hover igual em cada card é o default genérico e lê como IA. O problema é a repetição, não o movimento.
+- Cada seção tem o seu momento assinatura, diferente dos outros, pela regra do [efeito UAU](efeito-uau.md). Um momento por seção, bem feito, vale mais que efeito espalhado.
 - Movimento que responde a uma ação do usuário é bem-vindo: ele explica o que aconteceu.
 - Use tokens de movimento compartilhados, anime só `transform` e `opacity`, saída em 60–70% da entrada, stagger de 30–50 ms, interação em 80–150 ms.
 - Respeite `prefers-reduced-motion`.
 
 ## 5. Proibições de processo
 
-Não imponha gradiente, glassmorphism, card, espaço excessivo, animação, fonte da moda ou uma grade universal. Tendência precisa resolver um problema nomeado. Não transfira solução entre domínios sem explicar o problema que ela resolve.
+Não imponha gradiente, glassmorphism, card, espaço excessivo, animação de catálogo (o momento de cada seção nasce do assunto, ver [efeito UAU](efeito-uau.md)), fonte da moda ou uma grade universal. Tendência precisa resolver um problema nomeado. Não transfira solução entre domínios sem explicar o problema que ela resolve.
 
 Em sistema financeiro, preserve precisão, sinal, moeda, período, unidade e significado de totais; alinhe números para comparação e não esconda dado importante só para reduzir densidade. Em e-commerce, priorize condição real da compra e escolha de variantes.
 
 ## 6. Contenção
 
-Gaste a ousadia em um lugar só. Na dúvida, tire um acessório. O piso de qualidade — responsivo no mobile, foco de teclado visível, movimento reduzido respeitado, contraste suficiente, paleta harmônica — não se anuncia no texto da entrega: ele simplesmente existe.
+Gaste a ousadia em um momento por seção, cada um diferente (ver [efeito UAU](efeito-uau.md)), e nunca empilhe efeitos na mesma seção. Na dúvida, tire um acessório. O piso de qualidade — responsivo no mobile, foco de teclado visível, movimento reduzido respeitado, contraste suficiente, paleta harmônica — não se anuncia no texto da entrega: ele simplesmente existe.
 
 Cuidado com CSS que se anula: regra de seção genérica contra regra de bloco específico, padding e margin disputando o mesmo espaço entre seções.
 

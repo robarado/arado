@@ -1,4 +1,4 @@
-# Mídia primeiro, texto em camadas
+# Mídia primeiro, texto em camadas (regra base)
 
 Vale para todo design que criarmos: site, sistema, doc, apresentação. Atenda dois públicos ao mesmo tempo, sem sacrificar nenhum:
 
@@ -29,7 +29,7 @@ O brief do cliente vence esta regra quando a contradiz (ex.: documento jurídico
 1. **Real do cliente ou do produto**: fotos, telas, gravações de tela. Vence qualquer outra.
 2. **Gravação própria**: captura do próprio produto rodando (screenshot, vídeo curto da interação, GIF/WebM de um fluxo). Prova melhor do que ilustração.
 3. **Ilustração e diagrama próprios** em SVG/CSS, animáveis, na paleta e na luz da direção.
-4. **Imagem gerada**: Doop `generate_image` (no canvas) ou `openbot.generate_image` / `openbot.generate_video` (gastam créditos; o OpenBot pede OK acima do limite). Serviços pagos de imagem só com OK do usuário; a chave fica num cofre de segredos, nunca no código.
+4. **Imagem gerada**: Doop `generate_image` (no canvas) ou `openbot.generate_image` / `openbot.generate_video` (gastam créditos; o OpenBot pede OK acima do limite). Hugging Face: a chave fica no Vault (`HUGGINGFACE_API_KEY`), mas a geração de imagem lá exige crédito pago (resposta 402 sem cartão, verificado em 2026-12-22). Use só se o dono liberar.
 5. **Banco de imagem com licença** (Doop `search_images`).
 
 - Imagem gerada segue a direção: mesma paleta, luz e tratamento. Nada de pessoa inventada como cliente, depoimento ou equipe.
